@@ -1,0 +1,22 @@
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/graph_dataset.pt
+    params:
+      - train.epochs
+      - train.learning_rate
+      - train.batch_size
+      - train.hidden_channels
+    outs:
+      - models/model_gcn_terbaik.pt
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model_gcn_terbaik.pt
+      - data/processed/graph_dataset.pt
+    metrics:
+      - scores.json:
+          cache: false

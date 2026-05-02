@@ -1,0 +1,15 @@
+# Jangan upload file raksasa & sampah Python
+__pycache__/
+.env
+.venv/
+env/
+data/raw/
+data/interim/
+data/processed/
+models/
+*.pt
+
+# Biarin DVC yang ngurus ginian
+.dvc/config.local
+.dvc/cache/
+.dvc/tmp/

@@ -1,0 +1,16 @@
+pandas==2.1.4
+numpy==1.26.2
+scikit-learn==1.3.2
+transformers==4.35.2
+torch==2.1.2
+torch-geometric==2.4.0
+dvc==3.30.1
+openpyxl==3.1.2
+emoji
+PyYAML
+matplotlib
+seaborn
+wordcloud
+tqdm
+requests
+scipy

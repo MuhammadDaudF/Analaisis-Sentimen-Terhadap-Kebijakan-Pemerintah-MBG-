@@ -1,0 +1,44 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/graph_dataset.pt
+      hash: md5
+      md5: 1439d00c6b797ebe703bd1c490481997
+      size: 2967632068
+    - path: src/train.py
+      hash: md5
+      md5: 2790067569a49bbf35dc2df8e3466c82
+      size: 3511
+    params:
+      params.yaml:
+        train.batch_size: 32
+        train.epochs: 30
+        train.hidden_channels: 64
+        train.learning_rate: 0.0005
+    outs:
+    - path: models/model_gcn_terbaik.pt
+      hash: md5
+      md5: 6d9a788808cf9c5830ad5d80256427f3
+      size: 217549
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/graph_dataset.pt
+      hash: md5
+      md5: 1439d00c6b797ebe703bd1c490481997
+      size: 2967632068
+    - path: models/model_gcn_terbaik.pt
+      hash: md5
+      md5: 6d9a788808cf9c5830ad5d80256427f3
+      size: 217549
+    - path: src/evaluate.py
+      hash: md5
+      md5: dc6840b2de4df9846a2ac478b82994db
+      size: 3495
+    outs:
+    - path: scores.json
+      hash: md5
+      md5: 895447687ddbcca2232ac6c79755ff0b
+      size: 149
