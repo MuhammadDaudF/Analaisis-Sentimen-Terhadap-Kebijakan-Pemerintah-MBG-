@@ -20,6 +20,9 @@ def main():
     # 2. Load model IndoBERT (Otomatis download dari HuggingFace)
     print("⏳ Mendownload/Memuat IndoBERT (indobenchmark/indobert-base-p1)...")
     print("Kalo baru pertama kali jalanin, ini butuh internet dan agak lama!")
+    # Set device
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    
     tokenizer = AutoTokenizer.from_pretrained("indobenchmark/indobert-base-p1")
     model = AutoModel.from_pretrained("indobenchmark/indobert-base-p1")
     
@@ -45,14 +48,14 @@ def main():
         else:
             continue
             
-        # Tokenisasi pake IndoBERT (Max panjang kalimat 64 biar enteng)
-        inputs = tokenizer(teks, return_tensors="pt", truncation=True, max_length=64)
+        # Kirim input token ke GPU
+        inputs = tokenizer(teks, return_tensors="pt", truncation=True, max_length=64).to(device)
         
         with torch.no_grad():
             outputs = model(**inputs)
         
         # Ekstrak Fitur Node (Kata) dari IndoBERT
-        node_features = outputs.last_hidden_state.squeeze(0)
+        node_features = outputs.last_hidden_state.squeeze(0).cpu()
         seq_length = node_features.size(0)
         
         # Bikin Relasi Graph (Garis antar kata yang bersebelahan)

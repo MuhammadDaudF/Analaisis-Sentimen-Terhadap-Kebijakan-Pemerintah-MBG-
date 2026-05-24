@@ -52,8 +52,6 @@ y_pred = []
 with torch.no_grad():
     for data in test_loader:
         y = data.y.clone()
-        if y.min() < 0: y = y + 1 # Penyesuaian label shift
-        
         out = model(data.x, data.edge_index, data.batch)
         pred = out.argmax(dim=1)
         
@@ -88,7 +86,7 @@ metrics = {
     "recall": recall
 }
 
-with open('scores.json', 'w') as f:
+with open('metrics/scores.json', 'w') as f:  # ✅
     json.dump(metrics, f, indent=4)
 
 # Simpan report teks ke metrics juga biar lengkap

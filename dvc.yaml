@@ -1,4 +1,12 @@
 stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/youtube_mbg_sentimen_raw.csv
+    outs:
+      - data/processed/graph_dataset.pt
+
   train:
     cmd: python src/train.py
     deps:
@@ -11,6 +19,7 @@ stages:
       - train.hidden_channels
     outs:
       - models/model_gcn_terbaik.pt
+
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -18,5 +27,5 @@ stages:
       - models/model_gcn_terbaik.pt
       - data/processed/graph_dataset.pt
     metrics:
-      - scores.json:
+      - metrics/scores.json:
           cache: false

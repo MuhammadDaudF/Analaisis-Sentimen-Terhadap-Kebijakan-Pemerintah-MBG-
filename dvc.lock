@@ -9,8 +9,8 @@ stages:
       size: 2967632068
     - path: src/train.py
       hash: md5
-      md5: 2790067569a49bbf35dc2df8e3466c82
-      size: 3511
+      md5: bc0fe1e394499ddff8f7f8b9a579f68e
+      size: 3764
     params:
       params.yaml:
         train.batch_size: 32
@@ -20,7 +20,7 @@ stages:
     outs:
     - path: models/model_gcn_terbaik.pt
       hash: md5
-      md5: 6d9a788808cf9c5830ad5d80256427f3
+      md5: 684a9574e75207b3e040dd761ae784ed
       size: 217549
   evaluate:
     cmd: python src/evaluate.py
@@ -31,14 +31,30 @@ stages:
       size: 2967632068
     - path: models/model_gcn_terbaik.pt
       hash: md5
-      md5: 6d9a788808cf9c5830ad5d80256427f3
+      md5: 684a9574e75207b3e040dd761ae784ed
       size: 217549
     - path: src/evaluate.py
       hash: md5
-      md5: dc6840b2de4df9846a2ac478b82994db
-      size: 3495
+      md5: e70ff4728e38e14ab2b0dad6915fd4d0
+      size: 3439
     outs:
-    - path: scores.json
+    - path: metrics/scores.json
       hash: md5
-      md5: 895447687ddbcca2232ac6c79755ff0b
-      size: 149
+      md5: 42a0dcee23e4a2b31ca067220e911e32
+      size: 150
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/youtube_mbg_sentimen_raw.csv
+      hash: md5
+      md5: e2433db25c2a28df9b4516dffd60e295
+      size: 609323
+    - path: src/prepare.py
+      hash: md5
+      md5: df9ca686359e8fa26af50b56cd012063
+      size: 3493
+    outs:
+    - path: data/processed/graph_dataset.pt
+      hash: md5
+      md5: 1439d00c6b797ebe703bd1c490481997
+      size: 2967632068

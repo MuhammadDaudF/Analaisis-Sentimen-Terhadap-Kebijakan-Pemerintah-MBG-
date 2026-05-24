@@ -22,11 +22,6 @@ os.makedirs('data/external', exist_ok=True)
 # ==========================================
 with open('params.yaml', 'r') as f:
     params_all = yaml.safe_load(f)
-# ==========================================
-# 1. BACA PARAMETER & KAMUS SLANG
-# ==========================================
-with open('params.yaml', 'r') as f:
-    params_all = yaml.safe_load(f)
 
 # Pake fungsi .get() biar kalo kaga ada key-nya, kaga error (pake nilai default)
 params_train = params_all.get('train', {'hidden_channels': 64})
@@ -63,7 +58,7 @@ indobert_model = AutoModel.from_pretrained("indobenchmark/indobert-base-p1").to(
 indobert_model.eval()
 
 def teks_ke_graph(teks_bersih):
-    inputs = tokenizer(teks_bersih, return_tensors="pt", truncation=True, max_length=128).to(device)
+    inputs = tokenizer(teks_bersih, return_tensors="pt", truncation=True, max_length=64).to(device)
     
     with torch.no_grad():
         outputs = indobert_model(**inputs)
@@ -134,8 +129,6 @@ if __name__ == "__main__":
         
     df = pd.read_csv(input_file)
     print(f"\n🚀 Memulai memproses {len(df)} data komentar...")
-    
-    tqdm.pandas(desc="⏳ Lagi nebak") # Integrasi pandas sama tqdm
     
     # Proses nebak sentimen (Pake progress bar)
     hasil = [tebak_sentimen(teks) for teks in tqdm(df['text'], desc="Proses Data")]
